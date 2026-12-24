@@ -1,0 +1,9 @@
+.terraform/
+.state/
+*.otplan
+fingerprint.txt
+planned-head.txt
+.idea/
+plan.txt
+plan.json
+cell.json

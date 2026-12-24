@@ -1,0 +1,28 @@
+# One stack directory runs once per environment. Each entry's `vars` tells the cells apart:
+# the state prefix and the object name read `var.env`.
+layout: tf_vars
+
+# Both environments share one pair of service accounts, a shortcut for this sandbox.
+# Give each environment its own identity where one must not reach the other.
+identities:
+  sandbox:
+    gcp:
+      provider: projects/160573387800/locations/global/workloadIdentityPools/github/providers/github
+      plan: shipmate-plan@project-e3533297-f57e-4825-a0c.iam.gserviceaccount.com
+      apply: shipmate-apply@project-e3533297-f57e-4825-a0c.iam.gserviceaccount.com
+
+environments:
+  dev:
+    vars: {TF_VAR_env: dev}
+    identity: sandbox
+    review: false
+
+  # dev fully applies first.
+  stage:
+    vars: {TF_VAR_env: stage}
+    identity: sandbox
+    needs: [dev]
+    review: false
+
+# Ends each plan comment that changes a stack with the shipmate commands.
+command_hints: true
