@@ -4,6 +4,6 @@ variable "env" {
   type = string
 }
 variable "app_version" {
-  default = "1"
+  default = "2"
   type    = string
 }
