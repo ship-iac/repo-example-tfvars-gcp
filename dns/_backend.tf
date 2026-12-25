@@ -3,6 +3,6 @@
 terraform {
   backend "gcs" {
     bucket = "shipmate-tfvars-gcp-160573387800"
-    prefix = "${var.env}/stacks/platform"
+    prefix = "${var.env}/dns"
   }
 }

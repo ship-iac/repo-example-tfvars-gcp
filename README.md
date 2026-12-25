@@ -11,12 +11,12 @@ The layout is `tf_vars`: each stack directory runs once per environment, and the
 
 | Stack | After | Environments | Manages |
 | --- | --- | --- | --- |
-| `stacks/dns` | | `dev`, `stage` | one `random_pet`, one object in a sandbox bucket |
-| `stacks/platform` | `dns` | `dev`, `stage` | the same |
-| `stacks/app` | `platform` | `dev`, `stage` | the same |
+| `dns` | | `dev`, `stage` | one `random_pet`, one object in a sandbox bucket |
+| `platform` | `dns` | `dev`, `stage` | the same |
+| `app` | `platform` | `dev`, `stage` | the same |
 
-`stage` applies after `dev`. State is at `<env>/stacks/<stack>/` in a bucket of its own,
-objects are at `repo-example-tfvars-gcp/<env>/stacks/<stack>.txt` in a sandbox bucket.
+`stage` applies after `dev`. State is at `<env>/<stack>/` in a bucket of its own,
+objects are at `repo-example-tfvars-gcp/<env>/<stack>.txt` in a sandbox bucket.
 
 ## Do not copy these
 
@@ -30,7 +30,7 @@ objects are at `repo-example-tfvars-gcp/<env>/stacks/<stack>.txt` in a sandbox b
 
 ## Change a stack
 
-Edit `stacks/root.tm.hcl` or a stack's `stack.tm.hcl`, never a generated `_*.tf` file, then:
+Edit `root.tm.hcl` or a stack's `stack.tm.hcl`, never a generated `_*.tf` file, then:
 
 ```bash
 terramate fmt
@@ -45,7 +45,7 @@ It needs Google credentials that can read the state bucket and the sandbox bucke
 `gcloud auth application-default login`, and a stack that already has state:
 
 ```bash
-cd stacks/dns
+cd dns
 export TF_VAR_env=dev
 tofu init -input=false
 tofu plan -input=false -lock=false

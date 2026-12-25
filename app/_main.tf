@@ -8,7 +8,7 @@ resource "random_pet" "this" {
 resource "google_storage_bucket_object" "this" {
   bucket  = "shipmate-sandbox-160573387800"
   content = random_pet.this.id
-  name    = "repo-example-tfvars-gcp/${var.env}/stacks/app.txt"
+  name    = "repo-example-tfvars-gcp/${var.env}/app.txt"
 }
 output "name" {
   value = random_pet.this.id
